@@ -2,93 +2,60 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Diagnostico RH &amp; Operacoes - Bolix</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnóstico RH &amp; Operações — Bolix</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#060d1a;--surface:#0b1628;--surface2:#111f35;--surface3:#162840;
-  --border:#1e3050;--border2:#2a4268;--text:#cdd9ee;--muted:#5a7499;
-  --brand:#a8cc3a;--brand-bg:rgba(168,204,58,.08);
-  --danger:#e05555;--success:#3ac87a;--warn:#e09a30;
-  --opt-a:#5a7499;--opt-b:#3a9de0;--opt-c:#e09a30;--opt-d:#3ac87a;
-  --opt-a-bg:rgba(90,116,153,.12);--opt-b-bg:rgba(58,157,224,.12);
-  --opt-c-bg:rgba(224,154,48,.12);--opt-d-bg:rgba(58,200,122,.12);
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#060d1a;--surface:#0b1628;--surface2:#0f1e35;--border:rgba(255,255,255,.07);--border2:rgba(255,255,255,.12);--text:#e8edf5;--muted:#5a7499;--brand:#a8cc3a;--brand-bg:rgba(168,204,58,.08);--success:#3ac87a;--warn:#e09a30;--danger:#e05555}
+*{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;min-height:100vh}
-.topbar{position:sticky;top:0;z-index:100;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;padding:0 20px;height:56px}
-.logo-mark{width:32px;height:32px;background:var(--brand);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#0a1a00;font-family:'IBM Plex Mono',monospace;flex-shrink:0}
-.logo-brand{font-weight:700;font-size:15px;color:var(--text);letter-spacing:.02em}
-.topbar-sep{width:1px;height:24px;background:var(--border2);flex-shrink:0}
+.topbar{display:flex;align-items:center;gap:10px;padding:11px 20px;background:var(--surface);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.topbar-brand{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:700;color:var(--brand);letter-spacing:.06em;margin-right:6px}
+.topbar-title{font-size:13px;font-weight:600;color:var(--text);flex:1;min-width:120px}
 .topbar-badge{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--brand);background:var(--brand-bg);border:1px solid rgba(168,204,58,.25);border-radius:4px;padding:2px 8px;text-transform:uppercase;white-space:nowrap}
-.topbar-title{font-size:13px;color:var(--muted);white-space:nowrap}
-.topbar-spacer{flex:1}
-.topbar-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border:1px solid var(--border2);border-radius:7px;background:var(--surface2);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .15s;white-space:nowrap}
-.btn:hover{background:var(--surface3)}
-.btn-brand{background:var(--brand-bg);border-color:rgba(168,204,58,.3);color:var(--brand)}
-.btn-brand:hover{background:rgba(168,204,58,.2);border-color:var(--brand)}
-.btn-danger{background:rgba(224,85,85,.08);border-color:rgba(224,85,85,.25);color:var(--danger)}
-.btn-danger:hover{background:rgba(224,85,85,.18)}
-.btn-accent{background:rgba(80,50,148,.15);border-color:rgba(80,50,148,.35);color:#a98ef0}
-.btn-accent:hover{background:rgba(80,50,148,.25)}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border:1px solid var(--border2);border-radius:6px;background:var(--surface2);color:var(--muted);font-size:12px;font-weight:500;cursor:pointer;font-family:'IBM Plex Sans',sans-serif;white-space:nowrap;transition:all .15s}
+.btn:hover{color:var(--text);border-color:var(--muted)}
 .btn-send{background:rgba(168,204,58,.12);border-color:rgba(168,204,58,.35);color:var(--brand)}
 .btn-send:hover{background:rgba(168,204,58,.22);border-color:var(--brand)}
-.container{max-width:900px;margin:0 auto;padding:28px 20px 60px}
-.page-header{margin-bottom:24px}
-.page-header h1{font-size:22px;font-weight:700;margin-bottom:4px}
-.page-header p{color:var(--muted);font-size:13px}
-.progress-wrap{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-bottom:22px;display:flex;align-items:center;gap:16px}
+.container{max-width:820px;margin:0 auto;padding:24px 20px 60px}
+.prog-bar{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:22px;display:flex;align-items:center;gap:12px}
 .progress-label{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
-.progress-track{flex:1;height:6px;background:var(--surface3);border-radius:3px;overflow:hidden}
-.progress-fill{height:100%;background:var(--brand);border-radius:3px;transition:width .4s ease;width:0%}
-.progress-pct{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:700;color:var(--brand);min-width:38px;text-align:right}
-.section-label{display:flex;align-items:center;gap:10px;margin:24px 0 14px}
-.section-label-text{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
-.section-label-line{flex:1;height:1px;background:var(--border)}
-/* QUESTAO */
-.q-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:14px;overflow:hidden;transition:border-color .2s}
-.q-card.answered{border-color:var(--border2)}
-.q-card.answered.grade-d{border-color:rgba(58,200,122,.3)}
-.q-header{display:flex;align-items:flex-start;gap:12px;padding:16px 18px 14px}
-.q-num{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;color:var(--brand);background:var(--brand-bg);border:1px solid rgba(168,204,58,.2);border-radius:5px;padding:3px 7px;white-space:nowrap;margin-top:1px;letter-spacing:.05em;flex-shrink:0}
-.q-text{flex:1;font-size:14px;font-weight:600;line-height:1.5}
-.q-status{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;border-radius:4px;padding:3px 7px;white-space:nowrap;margin-top:2px;flex-shrink:0}
-.q-status.pend{color:var(--muted);background:rgba(90,116,153,.1);border:1px solid rgba(90,116,153,.15)}
-.q-status.sa{color:var(--opt-a);background:var(--opt-a-bg);border:1px solid rgba(90,116,153,.3)}
-.q-status.sb{color:var(--opt-b);background:var(--opt-b-bg);border:1px solid rgba(58,157,224,.3)}
-.q-status.sc{color:var(--opt-c);background:var(--opt-c-bg);border:1px solid rgba(224,154,48,.3)}
-.q-status.sd{color:var(--opt-d);background:var(--opt-d-bg);border:1px solid rgba(58,200,122,.3)}
-/* OPCOES */
-.options-wrap{padding:0 18px 18px;display:flex;flex-direction:column;gap:7px}
-.option{display:flex;align-items:flex-start;gap:11px;padding:11px 13px;border:1px solid var(--border);border-radius:8px;background:var(--surface2);cursor:pointer;transition:all .15s}
-.option:hover{border-color:var(--border2);background:var(--surface3)}
-.option.oa{border-color:rgba(90,116,153,.5);background:var(--opt-a-bg)}
-.option.ob{border-color:rgba(58,157,224,.5);background:var(--opt-b-bg)}
-.option.oc{border-color:rgba(224,154,48,.5);background:var(--opt-c-bg)}
-.option.od{border-color:rgba(58,200,122,.5);background:var(--opt-d-bg)}
-.opt-letter{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;width:22px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;border:1px solid;flex-shrink:0;margin-top:1px}
-.la{color:var(--opt-a);border-color:rgba(90,116,153,.35);background:rgba(90,116,153,.08)}
-.lb{color:var(--opt-b);border-color:rgba(58,157,224,.35);background:rgba(58,157,224,.08)}
-.lc{color:var(--opt-c);border-color:rgba(224,154,48,.35);background:rgba(224,154,48,.08)}
-.ld{color:var(--opt-d);border-color:rgba(58,200,122,.35);background:rgba(58,200,122,.08)}
-.option.oa .la{background:rgba(90,116,153,.25);border-color:var(--opt-a)}
-.option.ob .lb{background:rgba(58,157,224,.25);border-color:var(--opt-b)}
-.option.oc .lc{background:rgba(224,154,48,.25);border-color:var(--opt-c)}
-.option.od .ld{background:rgba(58,200,122,.25);border-color:var(--opt-d)}
+.progress-track{flex:1;height:5px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:var(--brand);border-radius:3px;transition:width .3s;width:0%}
+.progress-count{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;color:var(--brand);white-space:nowrap}
+.q-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:16px;overflow:hidden;transition:border-color .2s}
+.q-card.answered{border-color:rgba(168,204,58,.2)}
+.q-card.grade-d{border-color:rgba(58,200,122,.3)}
+.q-header{display:flex;align-items:flex-start;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border)}
+.q-num{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;color:var(--brand);background:var(--brand-bg);border:1px solid rgba(168,204,58,.2);border-radius:4px;padding:1px 6px;white-space:nowrap;flex-shrink:0;margin-top:1px}
+.q-text{font-size:13px;font-weight:600;flex:1;line-height:1.5}
+.q-status{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;border-radius:4px;padding:2px 7px;white-space:nowrap;flex-shrink:0;margin-top:1px;text-transform:uppercase;letter-spacing:.06em}
+.q-status.pend{background:rgba(90,116,153,.1);color:var(--muted);border:1px solid rgba(90,116,153,.2)}
+.q-status.sa{background:rgba(90,116,153,.12);color:#5a7499;border:1px solid rgba(90,116,153,.3)}
+.q-status.sb{background:rgba(58,157,224,.12);color:#3a9de0;border:1px solid rgba(58,157,224,.3)}
+.q-status.sc{background:rgba(224,154,48,.12);color:#e09a30;border:1px solid rgba(224,154,48,.3)}
+.q-status.sd{background:rgba(58,200,122,.12);color:#3ac87a;border:1px solid rgba(58,200,122,.3)}
+.options-wrap{padding:10px}
+.option{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;margin-bottom:7px;cursor:pointer;transition:all .15s;user-select:none}
+.option:last-child{margin-bottom:0}
+.option:hover{border-color:var(--border2);background:rgba(255,255,255,.02)}
+.option.oa{background:rgba(90,116,153,.12);border-color:rgba(90,116,153,.3)}
+.option.ob{background:rgba(58,157,224,.12);border-color:rgba(58,157,224,.3)}
+.option.oc{background:rgba(224,154,48,.12);border-color:rgba(224,154,48,.3)}
+.option.od{background:rgba(58,200,122,.12);border-color:rgba(58,200,122,.3)}
+.opt-letter{width:22px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px;border:1px solid var(--border2);color:var(--muted)}
+.option.oa .opt-letter{background:rgba(90,116,153,.2);border-color:rgba(90,116,153,.4);color:#5a7499}
+.option.ob .opt-letter{background:rgba(58,157,224,.2);border-color:rgba(58,157,224,.4);color:#3a9de0}
+.option.oc .opt-letter{background:rgba(224,154,48,.2);border-color:rgba(224,154,48,.4);color:#e09a30}
+.option.od .opt-letter{background:rgba(58,200,122,.2);border-color:rgba(58,200,122,.4);color:#3ac87a}
 .opt-body{flex:1;min-width:0}
-.opt-text{font-size:13px;font-weight:500;line-height:1.45}
-/* MELHORIAS */
+.opt-text{font-size:13px;color:var(--text);line-height:1.5}
 .opt-mels{display:none;margin-top:9px;padding-top:9px;border-top:1px solid var(--border);flex-direction:column;gap:5px}
 .option.oa .opt-mels,.option.ob .opt-mels,.option.oc .opt-mels,.option.od .opt-mels{display:flex}
 .mel-row{display:flex;align-items:flex-start;gap:7px;font-size:11px;color:var(--muted);line-height:1.4}
 .mel-ac{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:var(--brand);background:var(--brand-bg);border:1px solid rgba(168,204,58,.2);border-radius:3px;padding:1px 5px;white-space:nowrap;flex-shrink:0}
 .mel-items{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:var(--muted);white-space:nowrap;flex-shrink:0}
 .mel-desc{flex:1}
-/* SATISFACAO */
 .sat-wrap{display:none;margin-top:10px;padding:9px 12px;background:rgba(0,0,0,.2);border-radius:7px;border:1px dashed var(--border2)}
 .option.ob .sat-wrap,.option.oc .sat-wrap,.option.od .sat-wrap{display:block}
 .sat-label{font-size:11px;color:var(--muted);margin-bottom:7px}
@@ -99,7 +66,6 @@ body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--tex
 .sat-btn.active-ok{background:rgba(58,200,122,.15);border-color:rgba(58,200,122,.5);color:var(--success)}
 .sat-btn.active-parcial{background:rgba(224,154,48,.15);border-color:rgba(224,154,48,.5);color:var(--warn)}
 .sat-btn.active-nao{background:rgba(224,85,85,.15);border-color:rgba(224,85,85,.5);color:var(--danger)}
-/* SUMMARY */
 .summary-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px;margin-top:28px}
 .summary-card h2{font-size:14px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
 .s-dot{width:8px;height:8px;border-radius:50%;background:var(--brand);display:inline-block;flex-shrink:0}
@@ -114,229 +80,214 @@ body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--tex
 .sum-text{flex:1;line-height:1.4}
 .sum-badges{display:flex;gap:5px;align-items:center;flex-shrink:0}
 .sum-badge{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;border-radius:4px;padding:2px 6px;white-space:nowrap}
+.section-label{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.section-label-line{flex:1;height:1px;background:var(--border)}
+.section-label-text{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
 .toast{position:fixed;bottom:20px;right:20px;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:11px 16px;font-size:13px;color:var(--text);z-index:9999;transform:translateY(80px);opacity:0;transition:all .3s;max-width:300px}
 .toast.show{transform:translateY(0);opacity:1}
 .toast.ok{border-color:rgba(58,200,122,.4);color:var(--success)}
 .toast.err{border-color:rgba(224,85,85,.4);color:var(--danger)}
-@media print{
-  .topbar{display:none}
-  body{background:#fff;color:#000}
-  .q-card,.option,.summary-card{border-color:#ccc!important;background:#fff!important}
-  .opt-mels,.sat-wrap{display:flex!important}
-  .sat-wrap{display:block!important}
-  .toast{display:none}
-}
+@media print{body{background:#fff;color:#000}.topbar,.prog-bar,.btn,.sat-wrap{display:none!important}.q-card{break-inside:avoid;border:1px solid #ccc}.option{border:1px solid #ddd}.opt-letter{border:1px solid #999}.mel-ac{background:#eee;color:#333;border:1px solid #ccc}}
 @media(max-width:640px){.topbar-title{display:none}.container{padding:18px 12px 48px}}
 </style>
 </head>
 <body>
 <div class="topbar">
-  <div class="logo-mark">BX</div>
-  <span class="logo-brand">BOLIX</span>
-  <div class="topbar-sep"></div>
-  <span class="topbar-badge">PROJETO RESET</span>
-  <span class="topbar-title">Diagn&oacute;stico RH &amp; Opera&ccedil;&otilde;es</span>
-  <div class="topbar-spacer"></div>
-  <div class="topbar-actions">
-    <button class="btn btn-accent" onclick="importTrigger()">&#8595; Importar</button>
-    <button class="btn btn-brand" onclick="exportJSON()">&#8593; Exportar</button>
-    <button class="btn btn-send" onclick="enviarEmail()">&#9993; Enviar</button>
-    <button class="btn" onclick="window.print()">&#9113; Imprimir</button>
-    <button class="btn btn-danger" onclick="clearAll()">&#10005; Limpar</button>
-  </div>
+  <span class="topbar-brand">BOLIX</span>
+  <span class="topbar-title">Diagnóstico RH &amp; Operações</span>
+  <span class="topbar-badge" id="syncBadge">v2</span>
+  <button class="btn" onclick="exportJSON()">&#8659; Exportar JSON</button>
+  <button class="btn" onclick="document.getElementById('importFile').click()">&#8657; Importar JSON</button>
+  <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+  <button class="btn" onclick="window.print()">&#9113; Imprimir</button>
+  <button class="btn btn-send" onclick="enviarEmail()">&#9993; Enviar Resultado</button>
 </div>
-<input type="file" id="fileInput" accept=".json" style="display:none" onchange="importJSON(event)">
 <div class="container">
-  <div class="page-header">
-    <h1>Diagn&oacute;stico RH &amp; Opera&ccedil;&otilde;es</h1>
-    <p>Selecione a alternativa que melhor descreve o est&aacute;gio atual. Para B, C e D, avalie tamb&eacute;m como est&aacute; funcionando na pr&aacute;tica.</p>
-  </div>
-  <div class="progress-wrap">
+  <div class="prog-bar">
     <span class="progress-label">Progresso</span>
     <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-    <span class="progress-pct" id="progressPct">0 / 7</span>
+    <span class="progress-count" id="progressCount">0 / 7</span>
   </div>
-  <div class="section-label">
-    <span class="section-label-text">Quest&otilde;es</span>
-    <div class="section-label-line"></div>
-  </div>
-  <div id="questionsWrap"></div>
-  <div class="summary-card">
-    <h2><span class="s-dot"></span> Resumo do Diagn&oacute;stico</h2>
+  <div id="wrap"></div>
+  <div class="summary-card" id="summaryCard">
+    <h2><span class="s-dot"></span> Resumo do Diagnóstico</h2>
     <div class="summary-grid">
-      <div class="s-stat"><div class="s-label">Respondidas</div><div class="s-value" id="statR">0/7</div></div>
-      <div class="s-stat"><div class="s-label">Melhorias</div><div class="s-value" id="statM">0</div></div>
-      <div class="s-stat"><div class="s-label">A&ccedil;&otilde;es</div><div class="s-value" id="statA">0</div></div>
-      <div class="s-stat"><div class="s-label">N&iacute;vel M&eacute;dio</div><div class="s-value" id="statN">&mdash;</div></div>
+      <div class="s-stat"><div class="s-label">Respondidas</div><div class="s-value" id="sResp">0/7</div></div>
+      <div class="s-stat"><div class="s-label">Melhorias</div><div class="s-value" id="sMels">0</div></div>
+      <div class="s-stat"><div class="s-label">Ações</div><div class="s-value" id="sAcs">0</div></div>
+      <div class="s-stat"><div class="s-label">Nível médio</div><div class="s-value" id="sNivel">—</div></div>
     </div>
     <div class="sum-list" id="sumList"></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
 <script>
-var Q=[
-  {id:"P1",
-   text:"Como a empresa realiza hoje a avalição de desempenho e a classificação da equipe de operações?",
-   opts:{
-    A:{label:"Não existe avaliação formal — o desempenho é percebido informalmente pela liderança.",mels:[]},
-    B:{label:"Existe uma avaliação básica, mas sem critérios claros nem frequência definida.",
-       mels:[{ac:"AC-04 Interlagos",items:"M01-M05",desc:"Avaliação individual e métricas iniciais"}]},
-    C:{label:"A avaliação existe com critérios parciais; já utilizamos alguma escala de classificação.",
-       mels:[{ac:"AC-04 Interlagos",items:"M01-M10",desc:"Avaliação individual completa com classificação"},
-             {ac:"AC-05 Interlagos",items:"M01-M05",desc:"Perfil e critérios iniciais de equipe"}]},
-    D:{label:"Temos avaliação estruturada com critérios definidos, escala de classificação e frequência regular.",
-       mels:[{ac:"AC-04 Interlagos",items:"M01-M10",desc:"Avaliação individual e classificação completa"},
-             {ac:"AC-05 Interlagos",items:"M01-M05",desc:"Perfil e critérios de contratação iniciais"},
-             {ac:"AC-05 Guarulhos", items:"M01-M10",desc:"Avaliação e perfil de equipe Guarulhos"}]}
-   }},
-  {id:"P2",
-   text:"Existe um perfil de colaborador ideal definido para os cargos operacionais, com critérios objetivos de contratação?",
-   opts:{
-    A:{label:"Não existe perfil formal — contratamos por indicação ou disponibilidade.",mels:[]},
-    B:{label:"Existe uma descrição informal do cargo, mas sem critérios de seleção padronizados.",
-       mels:[{ac:"AC-06 Interlagos Frente 1",items:"M02-M03",desc:"Perfil básico do cargo operacional"}]},
-    C:{label:"Temos perfil de cargo com alguns critérios, mas faltam indicadores comportamentais ou técnicos.",
-       mels:[{ac:"AC-06 Interlagos Frente 1",items:"M02-M05",desc:"Perfil e critérios de contratação Interlagos"},
-             {ac:"AC-05 Guarulhos",          items:"M02-M05",desc:"Perfil do colaborador Guarulhos"}]},
-    D:{label:"O perfil do colaborador é documentado, com critérios técnicos e comportamentais claros e usados ativamente.",
-       mels:[{ac:"AC-06 Interlagos Frente 1",items:"M02-M05",desc:"Perfil completo e critérios Interlagos"},
-             {ac:"AC-05 Guarulhos",          items:"M02-M05",desc:"Perfil do colaborador Guarulhos"},
-             {ac:"AC-05 Interlagos",         items:"M06-M08",desc:"Critérios avançados de seleção Interlagos"}]}
-   }},
-  {id:"P3",
-   text:"Como está estruturado o processo de recrutamento e seleção para a equipe operacional?",
-   opts:{
-    A:{label:"Não há processo estruturado — contratamos quando surge necessidade urgente.",mels:[]},
-    B:{label:"Há um processo básico (anúncio + entrevista), mas sem etapas ou critérios padronizados.",
-       mels:[{ac:"AC-06 Interlagos Frente 2",items:"M06-M09",desc:"Etapas iniciais de triagem e entrevista"}]},
-    C:{label:"O processo tem etapas definidas, mas ainda faltam testes práticos ou avaliações comportamentais.",
-       mels:[{ac:"AC-06 Interlagos Frentes 2-4",items:"M01, M06-M13",desc:"Processo estruturado de recrutamento"},
-             {ac:"AC-05 Interlagos",            items:"M08-M09",     desc:"Fontes de captação e banco de talentos"}]},
-    D:{label:"O recrutamento é totalmente estruturado, com múltiplas etapas, avaliações práticas e banco de talentos ativo.",
-       mels:[{ac:"AC-06 Interlagos Frentes 2-5",items:"M01, M06-M16",desc:"Recrutamento completo com avaliações e banco de talentos"},
-             {ac:"AC-05 Interlagos",            items:"M08-M09",     desc:"Fontes de captação e banco de talentos"}]}
-   }},
-  {id:"P4",
-   text:"Como é feita a integração e o onboarding de novos colaboradores operacionais?",
-   opts:{
-    A:{label:"Não há onboarding formal — o novo colaborador aprende no dia a dia com os colegas.",mels:[]},
-    B:{label:"Existe uma apresentação inicial da empresa, mas sem treinamento estruturado ou acompanhamento.",
-       mels:[{ac:"AC-05 Guarulhos Frente 4",items:"M16-M18",desc:"Integração básica Guarulhos"}]},
-    C:{label:"Temos um roteiro de integração com treinamentos iniciais, mas falta acompanhamento nos primeiros meses.",
-       mels:[{ac:"AC-05 Guarulhos Frentes 4-5",items:"M16-M21",    desc:"Integração e onboarding Guarulhos"},
-             {ac:"AC-05 Interlagos",           items:"M10, M13-M14",desc:"Integração e acompanhamento Interlagos"}]},
-    D:{label:"O onboarding é completo, com roteiro, treinamentos, mentoria e acompanhamento estruturado nos 90 primeiros dias.",
-       mels:[{ac:"AC-05 Guarulhos Frentes 4-5",items:"M16-M21",    desc:"Integração e onboarding completo Guarulhos"},
-             {ac:"AC-06 Guarulhos Frente 5",   items:"M17-M18",    desc:"Treinamento de integração Guarulhos"},
-             {ac:"AC-05 Interlagos",           items:"M10, M13-M14",desc:"Integração e acompanhamento Interlagos"}]}
-   }},
-  {id:"P5",
-   text:"Como a empresa gerencia o comportamento, a conduta e a cultura da equipe operacional?",
-   opts:{
-    A:{label:"Não há código de conduta nem cultura definida — cada liderança age por conta própria.",mels:[]},
-    B:{label:"Existem regras básicas de conduta, mas não são comunicadas ou aplicadas de forma consistente.",
-       mels:[{ac:"AC-04 Interlagos",items:"M04-M05",desc:"Regras básicas de conduta"}]},
-    C:{label:"Temos código de conduta documentado e reuniões periódicas de alinhamento de cultura.",
-       mels:[{ac:"AC-05 Guarulhos Frente 3",items:"M11-M13",desc:"Código de conduta e cultura Guarulhos"},
-             {ac:"AC-04 Interlagos",        items:"M04-M07",desc:"Gestão de conduta e clima Interlagos"}]},
-    D:{label:"A cultura é vivenciada ativamente, com rituais, feedback contínuo e processos claros de gestão de conduta.",
-       mels:[{ac:"AC-05 Guarulhos Frente 3",items:"M11-M15",desc:"Cultura e conduta completa Guarulhos"},
-             {ac:"AC-04 Interlagos",        items:"M04-M07",desc:"Gestão de conduta e clima Interlagos"}]}
-   }},
-  {id:"P6",
-   text:"Existem práticas estruturadas de retenção e acompanhamento contínuo da equipe?",
-   opts:{
-    A:{label:"Não há práticas de retenção — a rotatividade é tratada apenas quando se torna um problema.",mels:[]},
-    B:{label:"Fazemos conversas informais com colaboradores em risco, mas sem processo ou indicadores.",
-       mels:[{ac:"AC-06 Retenção Interlagos",items:"M01-M04",desc:"Diagnóstico de turnover e causas"}]},
-    C:{label:"Temos indicadores de retenção e algumas ações estruturadas, mas sem programa formal.",
-       mels:[{ac:"AC-06 Retenção Interlagos",items:"M01-M08",desc:"Indicadores e ações de retenção"}]},
-    D:{label:"Existe um programa formal de retenção com indicadores, plano de carreira, pesquisa de clima e ações preventivas.",
-       mels:[{ac:"AC-06 Retenção Interlagos",items:"M01-M13",desc:"Programa completo de retenção Interlagos"}]}
-   }},
-  {id:"P7",
-   text:"Como está a padronização operacional e o treinamento técnico da equipe nas unidades?",
-   opts:{
-    A:{label:"Não há padronização formal — cada colaborador executa os processos à sua maneira.",mels:[]},
-    B:{label:"Existem alguns procedimentos escritos, mas não são seguidos de forma consistente.",
-       mels:[{ac:"AC-07 Interlagos", items:"M01-M06",desc:"Procedimentos operacionais básicos"},
-             {ac:"AC-12 Interlagos", items:"M01-M05",desc:"Treinamento técnico inicial Interlagos"}]},
-    C:{label:"Temos POPs e treinamentos para as principais funções, com aplicação parcial nas unidades.",
-       mels:[{ac:"AC-07 Interlagos",    items:"M01-M12",desc:"Padronização operacional Interlagos"},
-             {ac:"AC-12 Interlagos",    items:"M01-M10",desc:"Treinamento técnico Interlagos"},
-             {ac:"AC-12 Guarulhos",     items:"M01-M12",desc:"Treinamento técnico Guarulhos"},
-             {ac:"AC-12 Pátio Paulista",items:"M01-M06",desc:"Padronização Pátio Paulista"}]},
-    D:{label:"A padronização é completa: POPs, treinamentos estruturados, avaliações de conformidade e multiplicadores internos.",
-       mels:[{ac:"AC-07 Interlagos",    items:"M01-M18",desc:"Padronização operacional completa Interlagos"},
-             {ac:"AC-12 Interlagos",    items:"M01-M19",desc:"Treinamento técnico completo Interlagos"},
-             {ac:"AC-12 Guarulhos",     items:"M01-M23",desc:"Treinamento técnico completo Guarulhos"},
-             {ac:"AC-12 Pátio Paulista",items:"M01-M10",desc:"Padronização completa Pátio Paulista"}]}
-   }}
-];
-
 var KEY="bolix_diag_v5";
 var answers={};
 var satisfaction={};
-var META={
-  A:{lbl:"A — Não iniciado",sc:"sa",bg:"rgba(90,116,153,.12)",bc:"rgba(90,116,153,.3)",co:"#5a7499",oc:"oa"},
-  B:{lbl:"B — Básico",      sc:"sb",bg:"rgba(58,157,224,.12)",bc:"rgba(58,157,224,.3)",co:"#3a9de0",oc:"ob"},
-  C:{lbl:"C — Em progresso",    sc:"sc",bg:"rgba(224,154,48,.12)", bc:"rgba(224,154,48,.3)", co:"#e09a30",oc:"oc"},
-  D:{lbl:"D — Completo",        sc:"sd",bg:"rgba(58,200,122,.12)", bc:"rgba(58,200,122,.3)", co:"#3ac87a",oc:"od"}
-};
+var FORMSPREE_ENDPOINT="https://formspree.io/f/mredjzrw";
+
 var SAT={
   ok:    {icon:"✅",lbl:"Funcionando bem",      ac:"active-ok"},
   parcial:{icon:"⚠️",lbl:"Precisa melhorar",    ac:"active-parcial"},
-  nao:   {icon:"❌",lbl:"Não está funcionando",ac:"active-nao"}
+  nao:   {icon:"❌",lbl:"Não está funcionando", ac:"active-nao"}
 };
+var META={
+  A:{lbl:"A — Não iniciado",  sc:"sa",bg:"rgba(90,116,153,.12)", bc:"rgba(90,116,153,.3)", co:"#5a7499",oc:"oa"},
+  B:{lbl:"B — Básico",        sc:"sb",bg:"rgba(58,157,224,.12)", bc:"rgba(58,157,224,.3)", co:"#3a9de0",oc:"ob"},
+  C:{lbl:"C — Em progresso",  sc:"sc",bg:"rgba(224,154,48,.12)", bc:"rgba(224,154,48,.3)", co:"#e09a30",oc:"oc"},
+  D:{lbl:"D — Completo",      sc:"sd",bg:"rgba(58,200,122,.12)", bc:"rgba(58,200,122,.3)", co:"#3ac87a",oc:"od"}
+};
+
+var Q=[
+  {
+    id:"P1",
+    text:"Como está a avaliação e classificação formal da equipe?",
+    opts:{
+      A:{label:"Não existe avaliação formal — o desempenho é percebido informalmente pela liderança.",mels:[]},
+      B:{label:"Realizamos avaliação pontual, mas sem critérios objetivos, classificação formal ou registro por colaborador.",
+         mels:[{ac:"AC-04 Interlagos",items:"M01–M04",desc:"Levantamento inicial da equipe e critérios básicos de classificação"}]},
+      C:{label:"Temos avaliações com critérios definidos, mas sem padronização entre áreas e turnos, nem plano formal de encaminhamento.",
+         mels:[{ac:"AC-04 Interlagos",items:"M01–M07",desc:"Classificação parcial com critérios objetivos por área e função"}]},
+      D:{label:"A classificação da equipe está completa: critérios objetivos por função, avaliação individual registrada e plano de encaminhamento por colaborador (mantém / desenvolve / substitui).",
+         mels:[{ac:"AC-04 Interlagos",items:"M01–M10",desc:"Classificação integral da equipe — Interlagos"}]}
+    }
+  },
+  {
+    id:"P2",
+    text:"Como é gerenciado o processo seletivo e a reposição da equipe?",
+    opts:{
+      A:{label:"Não existe processo de seleção — contratamos por urgência ou indicação, sem perfil ou critério definido.",mels:[]},
+      B:{label:"Temos alguns critérios informais de contratação, mas sem etapas estruturadas, perfil por função ou validação comportamental.",
+         mels:[
+           {ac:"AC-05 Interlagos",items:"M01–M05",desc:"Mapeamento de lacunas e critérios mínimos de contratação"},
+           {ac:"AC-06 Guarulhos", items:"M01–M05",desc:"Início da estruturação do recrutamento como processo estratégico"}
+         ]},
+      C:{label:"Existe um processo com etapas básicas e filtros de perfil, mas sem integração com onboarding ou controle de urgência.",
+         mels:[
+           {ac:"AC-05 Interlagos",items:"M01–M09",desc:"Processo de reposição com filtros e escala estruturada"},
+           {ac:"AC-06 Guarulhos", items:"M01–M10",desc:"Recrutamento com perfil definido e etapas obrigatórias"}
+         ]},
+      D:{label:"O processo é completo: perfil por função, etapas obrigatórias de triagem, validação comportamental, proibição de contratação por urgência e integração com entrada estruturada.",
+         mels:[
+           {ac:"AC-05 Interlagos",items:"M01–M14",desc:"Reposição e reconstrução completa da equipe — Interlagos"},
+           {ac:"AC-05 Guarulhos", items:"M01–M21",desc:"Reset e reconstrução da base operacional — Guarulhos"},
+           {ac:"AC-06 Guarulhos", items:"M01–M18",desc:"Estruturação do recrutamento como processo estratégico — Guarulhos"}
+         ]}
+    }
+  },
+  {
+    id:"P3",
+    text:"Como é realizado o onboarding e a integração de novos colaboradores?",
+    opts:{
+      A:{label:"Não há onboarding formal — o novo colaborador aprende no dia a dia com os colegas.",mels:[]},
+      B:{label:"Existe uma orientação inicial básica, mas sem roteiro, checkpoints ou apresentação formal de expectativas.",
+         mels:[{ac:"AC-05 Guarulhos",items:"M16–M17",desc:"Criação do processo de entrada estruturado e roteiro do primeiro dia"}]},
+      C:{label:"Temos roteiro de entrada e checkpoints iniciais, mas sem apresentação formal do padrão da unidade e responsabilidades.",
+         mels:[{ac:"AC-05 Guarulhos",items:"M16–M19",desc:"Onboarding estruturado com checkpoints e apresentação do novo padrão"}]},
+      D:{label:"O onboarding é completo: roteiro do primeiro dia, checkpoints de 7, 15 e 30 dias, apresentação do padrão da unidade e formalização de expectativas e responsabilidades.",
+         mels:[{ac:"AC-05 Guarulhos",items:"M16–M21",desc:"Processo completo de integração e reforço cultural — Guarulhos"}]}
+    }
+  },
+  {
+    id:"P4",
+    text:"Como está a gestão de conduta, disciplina e cultura da equipe?",
+    opts:{
+      A:{label:"Não há código de conduta ou processo formal — cada liderança aplica regras de forma diferente.",mels:[]},
+      B:{label:"Existem regras básicas de conduta, mas não são comunicadas ou aplicadas de forma consistente.",
+         mels:[{ac:"AC-05 Guarulhos",items:"M11–M13",desc:"Identificação de comportamentos inadequados e definição de proibições"}]},
+      C:{label:"Temos condutas definidas e comunicadas, mas sem processo formal de apuração ou resposta padronizada da liderança.",
+         mels:[{ac:"AC-05 Guarulhos",items:"M11–M14",desc:"Código de conduta com processo de apuração e padrão de resposta"}]},
+      D:{label:"A gestão de conduta é sólida: comportamentos inegociáveis definidos, processo de apuração formal, resposta padronizada da liderança e proteção da cultura para novos colaboradores.",
+         mels:[{ac:"AC-05 Guarulhos",items:"M11–M15",desc:"Gestão completa de conduta, disciplina e cultura — Guarulhos"}]}
+    }
+  },
+  {
+    id:"P5",
+    text:"Como está estruturada a retenção da base operacional?",
+    opts:{
+      A:{label:"Não monitoramos risco de saída — perdemos colaboradores sem diagnóstico ou ação preventiva.",mels:[]},
+      B:{label:"Fazemos conversas informais com colaboradores em risco, mas sem processo, indicadores ou mapeamento sistemático.",
+         mels:[{ac:"AC-06 Interlagos",items:"M01–M05",desc:"Diagnóstico inicial de causas de saída e mapeamento de colaboradores-chave"}]},
+      C:{label:"Temos indicadores de retenção e algumas ações estruturadas, mas sem programa formal de acompanhamento ou rotina estabelecida.",
+         mels:[{ac:"AC-06 Interlagos",items:"M01–M09",desc:"Programa de retenção com ações corretivas e monitoramento periódico"}]},
+      D:{label:"Existe programa formal de retenção: diagnóstico de saídas, mapeamento de colaboradores-chave, rotina de acompanhamento e ações preventivas sistemáticas.",
+         mels:[{ac:"AC-06 Interlagos",items:"M01–M13",desc:"Retenção da base operacional — programa completo — Interlagos"}]}
+    }
+  },
+  {
+    id:"P6",
+    text:"Como está a padronização operacional das unidades?",
+    opts:{
+      A:{label:"Não há padronização formal — cada colaborador executa os processos à sua maneira.",mels:[]},
+      B:{label:"Existem alguns procedimentos escritos, mas não são seguidos de forma consistente em todos os turnos.",
+         mels:[
+           {ac:"AC-12 Pátio Paulista",items:"M01–M03",desc:"Mapeamento inicial de rotinas e critérios básicos de execução"},
+           {ac:"AC-07 Interlagos",    items:"M01–M06",desc:"Organização básica do fluxo operacional — Interlagos"}
+         ]},
+      C:{label:"Temos POPs e treinamentos para as principais funções, com aplicação parcial nas unidades.",
+         mels:[
+           {ac:"AC-07 Interlagos",    items:"M01–M12",desc:"Padronização operacional — Interlagos"},
+           {ac:"AC-12 Interlagos",    items:"M01–M10",desc:"Treinamento técnico — Interlagos"},
+           {ac:"AC-12 Guarulhos",     items:"M01–M12",desc:"Treinamento técnico — Guarulhos"},
+           {ac:"AC-12 Pátio Paulista",items:"M01–M06",desc:"Padronização — Pátio Paulista"}
+         ]},
+      D:{label:"A padronização é completa: POPs por função, treinamentos estruturados, avaliações de conformidade, rotina de verificação e multiplicadores internos em todos os turnos.",
+         mels:[
+           {ac:"AC-07 Interlagos",    items:"M01–M18",desc:"Organização completa da operação — Interlagos"},
+           {ac:"AC-12 Interlagos",    items:"M01–M19",desc:"Padronização operacional completa — Interlagos"},
+           {ac:"AC-12 Guarulhos",     items:"M01–M23",desc:"Padronização operacional completa — Guarulhos"},
+           {ac:"AC-12 Pátio Paulista",items:"M01–M13",desc:"Padronização completa da operação — Pátio Paulista"}
+         ]}
+    }
+  },
+  {
+    id:"P7",
+    text:"Como está a organização do fluxo e da estrutura operacional da unidade?",
+    opts:{
+      A:{label:"Não há organização formal do fluxo operacional — cada turno funciona de forma diferente e há sobreposição de funções.",mels:[]},
+      B:{label:"Existe uma sequência básica de operação, mas com gargalos recorrentes, sobreposição de responsabilidades e tempo morto.",
+         mels:[{ac:"AC-07 Interlagos",items:"M01–M06",desc:"Mapeamento do fluxo atual e identificação dos principais gargalos"}]},
+      C:{label:"Temos fluxo operacional mapeado com funções definidas por área, mas ainda há pontos de conflito e ajustes pendentes.",
+         mels:[{ac:"AC-07 Interlagos",items:"M01–M12",desc:"Fluxo estruturado com responsabilidades por área e eliminação de sobreposições"}]},
+      D:{label:"O fluxo operacional está completamente organizado: funções claras por área, sequência definida, responsável por etapa, sem sobreposição e com monitoramento e correção contínuos.",
+         mels:[{ac:"AC-07 Interlagos",items:"M01–M18",desc:"Organização completa da operação — Interlagos"}]}
+    }
+  }
+];
 
 function countM(s){
   if(!s)return 0;
   var t=0;
   s.split(/,\s*/).forEach(function(p){
-    var r=p.match(/M(\d+)[-]M(\d+)/);
+    var r=p.match(/M(\d+)[–\-]M(\d+)/);
     if(r)t+=parseInt(r[2])-parseInt(r[1])+1;
     else if(/M\d+/.test(p))t+=1;
   });
   return t;
 }
 
-/* Cria elemento com classe opcional */
 function el(tag,cls){var e=document.createElement(tag);if(cls)e.className=cls;return e;}
 
 function buildUI(){
-  var wrap=document.getElementById("questionsWrap");
-  wrap.innerHTML="";
-
+  var wrap=document.getElementById("wrap");
   Q.forEach(function(q,i){
-    var card=el("div","q-card");
-    card.id="card-"+q.id;
-
-    /* cabecalho */
+    var card=el("div","q-card"); card.id="card-"+q.id;
     var hdr=el("div","q-header");
     var num=el("span","q-num"); num.textContent="Q"+String(i+1).padStart(2,"0");
     var txt=el("span","q-text"); txt.textContent=q.text;
     var sts=el("span","q-status pend"); sts.id="qs-"+q.id; sts.textContent="PENDENTE";
     hdr.appendChild(num); hdr.appendChild(txt); hdr.appendChild(sts);
     card.appendChild(hdr);
-
-    /* opcoes */
     var ow=el("div","options-wrap");
     ["A","B","C","D"].forEach(function(l){
       var opt=q.opts[l];
-      var div=el("div","option");
-      div.id="opt-"+q.id+"-"+l;
-
-      /* letra */
+      var div=el("div","option"); div.id="opt-"+q.id+"-"+l;
       var letter=el("span","opt-letter l"+l.toLowerCase()); letter.textContent=l;
       div.appendChild(letter);
-
-      /* corpo */
       var body=el("div","opt-body");
-
       var optTxt=el("div","opt-text"); optTxt.textContent=opt.label;
       body.appendChild(optTxt);
-
-      /* melhorias */
       if(opt.mels&&opt.mels.length>0){
         var melsDiv=el("div","opt-mels");
         opt.mels.forEach(function(m){
@@ -349,18 +300,15 @@ function buildUI(){
         });
         body.appendChild(melsDiv);
       }
-
-      /* satisfacao (apenas B,C,D) */
       if(l!=="A"){
         var satWrap=el("div","sat-wrap");
         var satLbl=el("div","sat-label");
         satLbl.innerHTML="<b>Como está funcionando?</b> Avalie o que já existe na prática:";
         satWrap.appendChild(satLbl);
-
         var satOpts=el("div","sat-opts");
         ["ok","parcial","nao"].forEach(function(v){
           var btn=el("button","sat-btn");
-          btn.id="sat-"+q.id+"-"+v;
+          btn.id="sat-"+q.id+"-"+l+"-"+v;
           btn.textContent=SAT[v].icon+" "+SAT[v].lbl;
           btn.dataset.qid=q.id;
           btn.dataset.val=v;
@@ -373,16 +321,12 @@ function buildUI(){
         satWrap.appendChild(satOpts);
         body.appendChild(satWrap);
       }
-
       div.appendChild(body);
-
-      /* click na opcao */
       (function(qid,letter2){
         div.addEventListener("click",function(e){
           if(!e.target.closest(".sat-wrap"))pick(qid,letter2);
         });
       })(q.id,l);
-
       ow.appendChild(div);
     });
     card.appendChild(ow);
@@ -392,11 +336,22 @@ function buildUI(){
 
 function setSat(qid,val){
   satisfaction[qid]=val;
+  var letter=answers[qid];
+  if(!letter||letter==="A")return;
   ["ok","parcial","nao"].forEach(function(v){
-    var b=document.getElementById("sat-"+qid+"-"+v);
-    if(b){b.className="sat-btn"+(v===val?" "+SAT[v].ac:"");}
+    var b=document.getElementById("sat-"+qid+"-"+letter+"-"+v);
+    if(b)b.className="sat-btn"+(v===val?" "+SAT[v].ac:"");
   });
   save(); summ();
+}
+
+function clearSatBtns(qid){
+  ["B","C","D"].forEach(function(l){
+    ["ok","parcial","nao"].forEach(function(v){
+      var b=document.getElementById("sat-"+qid+"-"+l+"-"+v);
+      if(b)b.className="sat-btn";
+    });
+  });
 }
 
 function pick(qid,letter){
@@ -421,130 +376,176 @@ function pick(qid,letter){
     if(c2)c2.className="q-card answered"+(letter==="D"?" grade-d":"");
     var s2=document.getElementById("qs-"+qid);
     if(s2){s2.className="q-status "+META[letter].sc;s2.textContent=META[letter].lbl;}
-    /* restaurar satisfacao */
     var sv=satisfaction[qid];
-    if(sv&&letter!=="A"){setSat(qid,sv);}
+    if(sv&&letter!=="A")setSat(qid,sv);
   }
   save(); prog(); summ();
-}
-
-function clearSatBtns(qid){
-  ["ok","parcial","nao"].forEach(function(v){
-    var b=document.getElementById("sat-"+qid+"-"+v);
-    if(b)b.className="sat-btn";
-  });
 }
 
 function prog(){
   var n=Object.keys(answers).length;
   document.getElementById("progressFill").style.width=Math.round(n/7*100)+"%";
-  document.getElementById("progressPct").textContent=n+" / 7";
+  document.getElementById("progressCount").textContent=n+" / 7";
 }
 
 function summ(){
-  var n=Object.keys(answers).length;
-  document.getElementById("statR").textContent=n+"/7";
-  var tm=0,ta=0,ls=0,ln=0,lm={A:0,B:1,C:2,D:3};
-  Q.forEach(function(q){
+  var lmap={A:"A — Não iniciado",B:"B — Básico",C:"C — Em progresso",D:"D — Completo"};
+  var lmapN={A:0,B:1,C:2,D:3};
+  var tm=0,ta=0,ls=0,ln=0;
+  Q.forEach(function(q,i){
     var l=answers[q.id];
-    if(l){var ms=q.opts[l].mels||[];ta+=ms.length;ms.forEach(function(m){tm+=countM(m.items);});ls+=lm[l];ln++;}
+    var ms=l?q.opts[l].mels||[]:[];
+    if(l){ta+=ms.length;ms.forEach(function(m){tm+=countM(m.items);});ls+=lmapN[l];ln++;}
   });
-  document.getElementById("statM").textContent=tm;
-  document.getElementById("statA").textContent=ta;
-  document.getElementById("statN").textContent=ln>0?["A","B","C","D"][Math.round(ls/ln)]:"—";
-
-  var list=document.getElementById("sumList");
-  list.innerHTML="";
+  var n=Object.keys(answers).length;
+  document.getElementById("sResp").textContent=n+"/7";
+  document.getElementById("sMels").textContent=tm;
+  document.getElementById("sAcs").textContent=ta;
+  document.getElementById("sNivel").textContent=ln>0?["A","B","C","D"][Math.round(ls/ln)]:"—";
+  var sl=document.getElementById("sumList");
+  sl.innerHTML="";
   Q.forEach(function(q,i){
     var l=answers[q.id];
     var sv=satisfaction[q.id];
-    var m=l?META[l]:null;
-    var item=el("div",l?"sum-item":"sum-item pend");
-
-    var sqEl=el("span","sum-q"); sqEl.textContent="Q"+String(i+1).padStart(2,"0");
-    var stEl=el("span","sum-text"); stEl.textContent=q.text.length>72?q.text.substring(0,72)+"…":q.text;
-    var bdEl=el("span","sum-badges");
-
-    var badge=el("span","sum-badge");
-    if(l){badge.style.cssText="background:"+m.bg+";border:1px solid "+m.bc+";color:"+m.co;badge.textContent=l;}
-    else{badge.style.cssText="background:rgba(90,116,153,.08);border:1px solid rgba(90,116,153,.12);color:#5a7499";badge.textContent="—";}
-    bdEl.appendChild(badge);
-
-    if(sv){var si=el("span","sat-icon");si.title=SAT[sv].lbl;si.textContent=SAT[sv].icon;bdEl.appendChild(si);}
-
-    item.appendChild(sqEl); item.appendChild(stEl); item.appendChild(bdEl);
-    list.appendChild(item);
+    var ms=l?q.opts[l].mels||[]:[];
+    var tm2=0; ms.forEach(function(m){tm2+=countM(m.items);});
+    var div=document.createElement("div");
+    div.className="sum-item"+(l?"":" pend");
+    var qn=document.createElement("span");
+    qn.className="sum-q";
+    qn.textContent="Q"+String(i+1).padStart(2,"0");
+    var qt=document.createElement("span");
+    qt.className="sum-text";
+    qt.textContent=q.text.substring(0,70)+(q.text.length>70?"...":"");
+    var badges=document.createElement("div");
+    badges.className="sum-badges";
+    if(l){
+      var b1=document.createElement("span");
+      b1.className="sum-badge";
+      b1.style.background=META[l].bg;
+      b1.style.border="1px solid "+META[l].bc;
+      b1.style.color=META[l].co;
+      b1.textContent=l;
+      badges.appendChild(b1);
+      if(tm2>0){
+        var b2=document.createElement("span");
+        b2.className="sum-badge";
+        b2.style.background="var(--brand-bg)";
+        b2.style.border="1px solid rgba(168,204,58,.2)";
+        b2.style.color="var(--brand)";
+        b2.textContent=tm2+"m";
+        badges.appendChild(b2);
+      }
+      if(sv){
+        var b3=document.createElement("span");
+        b3.className="sum-badge";
+        b3.textContent=SAT[sv].icon;
+        badges.appendChild(b3);
+      }
+    }else{
+      var bp=document.createElement("span");
+      bp.className="sum-badge";
+      bp.style.background="rgba(90,116,153,.1)";
+      bp.style.border="1px solid rgba(90,116,153,.2)";
+      bp.style.color="var(--muted)";
+      bp.textContent="—";
+      badges.appendChild(bp);
+    }
+    div.appendChild(qn); div.appendChild(qt); div.appendChild(badges);
+    sl.appendChild(div);
   });
 }
 
 function save(){
-  try{localStorage.setItem(KEY,JSON.stringify({a:answers,s:satisfaction}));}catch(e){}
+  try{localStorage.setItem(KEY,JSON.stringify({answers:answers,satisfaction:satisfaction}));}catch(e){}
+  document.getElementById("syncBadge").textContent="✓ salvo";
+  clearTimeout(save._t);
+  save._t=setTimeout(function(){document.getElementById("syncBadge").textContent="v2";},2000);
 }
 
 function load(){
   try{
-    var raw=localStorage.getItem(KEY);
-    if(!raw)return;
-    var sv=JSON.parse(raw);
-    var a=sv.a||sv; var s=sv.s||{};
-    Object.keys(a).forEach(function(qid){var l=a[qid];if(l&&"ABCD".indexOf(l)>=0)pick(qid,l);});
-    Object.keys(s).forEach(function(qid){var v=s[qid];if(v&&answers[qid]&&answers[qid]!=="A")setSat(qid,v);});
+    var d=JSON.parse(localStorage.getItem(KEY)||"{}");
+    if(d.answers){
+      Object.keys(d.answers).forEach(function(qid){
+        var l=d.answers[qid];
+        answers[qid]=l;
+        var e=document.getElementById("opt-"+qid+"-"+l);
+        if(e)e.className="option "+META[l].oc;
+        var c=document.getElementById("card-"+qid);
+        if(c)c.className="q-card answered"+(l==="D"?" grade-d":"");
+        var s=document.getElementById("qs-"+qid);
+        if(s){s.className="q-status "+META[l].sc;s.textContent=META[l].lbl;}
+      });
+    }
+    if(d.satisfaction){
+      Object.assign(satisfaction,d.satisfaction);
+      Object.keys(d.satisfaction).forEach(function(qid){
+        var v=d.satisfaction[qid];
+        if(v&&answers[qid]&&answers[qid]!=="A")setSat(qid,v);
+      });
+    }
   }catch(e){}
 }
 
 function exportJSON(){
-  var out={versao:"2.0",ferramenta:"Diagnóstico RH & Operações — Bolix / Projeto RESET",exportadoEm:new Date().toISOString(),respostas:answers,satisfacao:satisfaction,detalhe:{}};
-  Q.forEach(function(q){
-    var l=answers[q.id]||null;var sv=satisfaction[q.id]||null;var ms=l?q.opts[l].mels:[];
-    out.detalhe[q.id]={pergunta:q.text,alternativa:l,satisfacao:sv?SAT[sv].lbl:null,acoes:ms.map(function(m){return m.ac;}),melhorias:ms.reduce(function(s,m){return s+countM(m.items);},0)};
-  });
-  var blob=new Blob([JSON.stringify(out,null,2)],{type:"application/json"});
-  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
-  a.download="Diagnostico_RH_Bolix_"+new Date().toISOString().slice(0,10)+".json";a.click();
-  toast("Exportado com sucesso!","ok");
+  var d={answers:answers,satisfaction:satisfaction,exportedAt:new Date().toISOString()};
+  var a=document.createElement("a");
+  a.href="data:application/json,"+encodeURIComponent(JSON.stringify(d,null,2));
+  a.download="diagnostico_bolix_"+new Date().toISOString().slice(0,10)+".json";
+  a.click();
 }
-
-function importTrigger(){document.getElementById("fileInput").click();}
 
 function importJSON(ev){
-  var file=ev.target.files[0];if(!file)return;
-  var reader=new FileReader();
-  reader.onload=function(e){
+  var f=ev.target.files[0];
+  if(!f)return;
+  var r=new FileReader();
+  r.onload=function(e){
     try{
-      var data=JSON.parse(e.target.result);
-      var a=data.respostas||data.answers||data.a||data;var s=data.satisfacao||data.satisfaction||data.s||{};
-      clearAll(true);
-      Object.keys(a).forEach(function(qid){var l=a[qid];if(l&&"ABCD".indexOf(l)>=0)pick(qid,l);});
-      Object.keys(s).forEach(function(qid){var v=s[qid];if(v&&answers[qid]&&answers[qid]!=="A")setSat(qid,v);});
-      toast("Importado com sucesso!","ok");
-    }catch(err){toast("Erro ao importar JSON.","err");}
+      var d=JSON.parse(e.target.result);
+      answers={};satisfaction={};
+      Q.forEach(function(q){
+        var e2=document.getElementById("opt-"+q.id+"-A");
+        ["A","B","C","D"].forEach(function(l){
+          var opt=document.getElementById("opt-"+q.id+"-"+l);
+          if(opt)opt.className="option";
+        });
+        var c=document.getElementById("card-"+q.id);
+        if(c)c.className="q-card";
+        var s=document.getElementById("qs-"+q.id);
+        if(s){s.className="q-status pend";s.textContent="PENDENTE";}
+        clearSatBtns(q.id);
+      });
+      if(d.answers){
+        Object.keys(d.answers).forEach(function(qid){
+          var l=d.answers[qid];
+          answers[qid]=l;
+          var e3=document.getElementById("opt-"+qid+"-"+l);
+          if(e3)e3.className="option "+META[l].oc;
+          var c=document.getElementById("card-"+qid);
+          if(c)c.className="q-card answered"+(l==="D"?" grade-d":"");
+          var s=document.getElementById("qs-"+qid);
+          if(s){s.className="q-status "+META[l].sc;s.textContent=META[l].lbl;}
+        });
+      }
+      if(d.satisfaction){
+        Object.assign(satisfaction,d.satisfaction);
+        Object.keys(d.satisfaction).forEach(function(qid){
+          var v=d.satisfaction[qid];
+          if(v&&answers[qid]&&answers[qid]!=="A")setSat(qid,v);
+        });
+      }
+      save(); prog(); summ();
+      toast("Dados importados com sucesso!","ok");
+    }catch(e){toast("Erro ao importar o arquivo.","err");}
   };
-  reader.readAsText(file);ev.target.value="";
+  r.readAsText(f);
+  ev.target.value="";
 }
-
-function clearAll(silent){
-  Object.keys(answers).forEach(function(qid){
-    var l=answers[qid];
-    var e=document.getElementById("opt-"+qid+"-"+l);if(e)e.className="option";
-    var c=document.getElementById("card-"+qid);if(c)c.className="q-card";
-    var s=document.getElementById("qs-"+qid);if(s){s.className="q-status pend";s.textContent="PENDENTE";}
-    delete answers[qid];
-  });
-  Object.keys(satisfaction).forEach(function(qid){clearSatBtns(qid);delete satisfaction[qid];});
-  save();prog();summ();
-  if(!silent)toast("Respostas apagadas.","");
-}
-
-/* ── CONFIGURAÇÃO FORMSPREE ─────────────────────────────────
-   Substitua FORMSPREE_ENDPOINT pelo link gerado no formspree.io
-   Exemplo: https://formspree.io/f/xyzabcde
-────────────────────────────────────────────────────────── */
-var FORMSPREE_ENDPOINT = "https://formspree.io/f/mredjzrw";
 
 function enviarEmail(){
   var n=Object.keys(answers).length;
   if(n===0){toast("Responda ao menos uma questão antes de enviar.","err");return;}
-
   var lmap={A:"A — Não iniciado",B:"B — Básico",C:"C — Em progresso",D:"D — Completo"};
   var lmapN={A:0,B:1,C:2,D:3};
   var tm=0,ta=0,ls=0,ln=0;
@@ -553,31 +554,27 @@ function enviarEmail(){
     "_replyto":"bolixpentagrama@gmail.com",
     "email":"bolixpentagrama@gmail.com",
     "Data":new Date().toLocaleDateString("pt-BR"),
-    "Respondido por":"(preencher)",
+    "Respondido_por":"(preencher)",
     "Unidade":"(preencher)"
   };
-
   Q.forEach(function(q,i){
-    var l=answers[q.id]; var sv=satisfaction[q.id];
+    var l=answers[q.id];
+    var sv=satisfaction[q.id];
     var ms=l?q.opts[l].mels||[]:[];
     if(l){ta+=ms.length;ms.forEach(function(m){tm+=countM(m.items);});ls+=lmapN[l];ln++;}
-    var key="Q"+String(i+1).padStart(2,"0")+" — "+q.text.substring(0,60)+"...";
+    var key="Q"+String(i+1).padStart(2,"0")+"_"+q.text.substring(0,50).replace(/[^a-zA-Z0-9À-ÿ ]/g,"").trim();
     var val=l?lmap[l]:"PENDENTE";
     if(sv)val+=" | Satisfação: "+SAT[sv].lbl;
-    if(ms.length>0)ms.forEach(function(m){val+=" | "+m.ac+" "+m.items+" ("+countM(m.items)+"m)";});
+    ms.forEach(function(m){val+=" | "+m.ac+" "+m.items+" ("+countM(m.items)+"m)";});
     payload[key]=val;
   });
-
   var nivel=ln>0?["A","B","C","D"][Math.round(ls/ln)]:"-";
-  payload["RESUMO — Respondidas"]=n+"/7";
-  payload["RESUMO — Melhorias endereçadas"]=String(tm);
-  payload["RESUMO — Ações envolvidas"]=String(ta);
-  payload["RESUMO — Nível médio"]=nivel;
-
-  /* Desabilita botão enquanto envia */
+  payload["RESUMO_Respondidas"]=n+"/7";
+  payload["RESUMO_Melhorias_endereçadas"]=String(tm);
+  payload["RESUMO_Ações_envolvidas"]=String(ta);
+  payload["RESUMO_Nível_médio"]=nivel;
   var btn=document.querySelector(".btn-send");
   if(btn){btn.disabled=true;btn.textContent="Enviando...";}
-
   fetch(FORMSPREE_ENDPOINT,{
     method:"POST",
     headers:{"Content-Type":"application/json","Accept":"application/json"},
@@ -585,23 +582,20 @@ function enviarEmail(){
   })
   .then(function(r){return r.json().then(function(d){return{ok:r.ok,data:d};});})
   .then(function(res){
-    if(btn){btn.disabled=false;btn.textContent="✉ Enviar";}
-    if(res.ok){
-      toast("Resultado enviado com sucesso!","ok");
-    }else{
-      toast("Erro ao enviar: "+(res.data.error||"tente novamente."),"err");
-    }
+    if(btn){btn.disabled=false;btn.textContent="✉ Enviar Resultado";}
+    if(res.ok){toast("Resultado enviado com sucesso!","ok");}
+    else{toast("Erro ao enviar: "+(res.data&&res.data.error?res.data.error:"tente novamente."),"err");}
   })
   .catch(function(){
-    if(btn){btn.disabled=false;btn.textContent="✉ Enviar";}
+    if(btn){btn.disabled=false;btn.textContent="✉ Enviar Resultado";}
     toast("Sem conexão. Verifique sua internet.","err");
   });
 }
 
 function toast(msg,type){
-  var el2=document.getElementById("toast");
-  el2.textContent=msg;el2.className="toast show"+(type?" "+type:"");
-  clearTimeout(el2._t);el2._t=setTimeout(function(){el2.className="toast";},3000);
+  var e=document.getElementById("toast");
+  e.textContent=msg;e.className="toast show"+(type?" "+type:"");
+  clearTimeout(e._t);e._t=setTimeout(function(){e.className="toast";},3500);
 }
 
 buildUI();load();prog();summ();
